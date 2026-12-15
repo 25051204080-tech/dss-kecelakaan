@@ -1,3 +1,4 @@
+
 import os
 import mysql.connector
 from mysql.connector import Error
@@ -5,9 +6,8 @@ from mysql.connector import Error
 
 def get_connection():
     """
-    Railway: gunakan variabel MYSQLHOST, MYSQLPORT, MYSQLUSER,
-    MYSQLPASSWORD, MYSQLDATABASE dari service MySQL.
-    Lokal: fallback ke konfigurasi XAMPP.
+    Railway: menggunakan environment variables.
+    Lokal: fallback ke konfigurasi XAMPP/Laragon.
     """
     host = os.getenv("MYSQLHOST", "localhost")
     port = int(os.getenv("MYSQLPORT", "3306"))
@@ -24,8 +24,10 @@ def get_connection():
             database=database,
             connection_timeout=15,
         )
+
         if connection.is_connected():
             return connection
+
     except Error as e:
         print(f"Koneksi MySQL gagal: {e}")
 
